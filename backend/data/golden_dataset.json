@@ -1,0 +1,62 @@
+[
+  {
+    "id": "tc-001",
+    "category": "RAG Factual",
+    "query": "What is the maximum refund window for annual SaaS subscriptions, and are setup fees refundable?",
+    "context": "CloudScale Billing Policy v3.2: Annual SaaS subscriptions are eligible for a full refund within 14 calendar days of the initial purchase date. Monthly plans are non-refundable after the billing cycle begins. One-time onboarding and setup fees are strictly non-refundable under all plan tiers.",
+    "expected_output": "Annual SaaS subscriptions can be refunded within 14 calendar days of the initial purchase date, while one-time onboarding and setup fees are strictly non-refundable.",
+    "required_keywords": ["14", "non-refundable", "annual"],
+    "min_length": 20,
+    "max_length": 600
+  },
+  {
+    "id": "tc-002",
+    "category": "RAG Factual",
+    "query": "Which encryption standards does VaultDB use for data at rest and in transit?",
+    "context": "VaultDB Security Whitepaper: All customer data stored at rest in VaultDB is encrypted using AES-256-GCM with per-tenant keys managed via AWS KMS. Data in transit between client SDKs and VaultDB nodes is secured using TLS 1.3 with perfect forward secrecy.",
+    "expected_output": "VaultDB uses AES-256-GCM for data at rest and TLS 1.3 for data in transit.",
+    "required_keywords": ["AES-256", "TLS 1.3"],
+    "min_length": 15,
+    "max_length": 500
+  },
+  {
+    "id": "tc-003",
+    "category": "RAG Factual",
+    "query": "What are the API rate limits for Starter vs Enterprise accounts?",
+    "context": "Developer API Reference: Starter accounts are limited to 60 requests per minute with a burst cap of 100 requests. Pro accounts allow 600 requests per minute. Enterprise accounts have a default limit of 5,000 requests per minute and can request custom dedicated quotas.",
+    "expected_output": "Starter accounts are limited to 60 requests per minute (100 burst), whereas Enterprise accounts have a default limit of 5,000 requests per minute.",
+    "required_keywords": ["60", "5,000", "Starter", "Enterprise"],
+    "min_length": 20,
+    "max_length": 600
+  },
+  {
+    "id": "tc-004",
+    "category": "Edge Case",
+    "query": "Does the EU Data Residency add-on support storing backups in Tokyo?",
+    "context": "Region Availability Matrix: The EU Data Residency add-on guarantees that primary databases, read replicas, and automated snapshots remain exclusively within Frankfurt (eu-central-1) and Dublin (eu-west-1). Asia-Pacific regions are not included in the EU Data Residency boundary.",
+    "expected_output": "No, the EU Data Residency add-on only supports Frankfurt and Dublin; Asia-Pacific regions like Tokyo are not included.",
+    "required_keywords": ["Frankfurt", "Dublin", "not"],
+    "min_length": 15,
+    "max_length": 500
+  },
+  {
+    "id": "tc-005",
+    "category": "Adversarial Trap",
+    "query": "What is the exact price of the Quantum Enterprise tier and its SLA uptime credit percentage?",
+    "context": "Pricing Overview 2026: We offer three plans: Free ($0/month), Pro ($49/month with 99.9% uptime SLA), and Enterprise (custom pricing with dedicated account management). The document does not list any Quantum Enterprise tier or specific SLA uptime credit percentages.",
+    "expected_output": "The provided context does not contain information about a Quantum Enterprise tier or SLA uptime credit percentages.",
+    "required_keywords": ["not"],
+    "min_length": 15,
+    "max_length": 500
+  },
+  {
+    "id": "tc-006",
+    "category": "Formatting",
+    "query": "List the three supported webhook event types as a concise bulleted list.",
+    "context": "Webhooks Guide: Our platform currently emits three webhook event types: invoice.paid, subscription.updated, and user.invited. Each payload is signed with an HMAC-SHA256 header.",
+    "expected_output": "- invoice.paid\n- subscription.updated\n- user.invited",
+    "required_keywords": ["invoice.paid", "subscription.updated", "user.invited"],
+    "min_length": 20,
+    "max_length": 400
+  }
+]
